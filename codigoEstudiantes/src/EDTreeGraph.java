@@ -45,14 +45,45 @@ public class EDTreeGraph<E extends Comparable<E>, W> implements EDGraph<E, W> {
 
     @Override
     public boolean insertEdge(E source, E target, W weight) {
-        //TODO EJERCICIO 1
-        throw new UnsupportedOperationException("Ejercicio 1 (insertEdge) sin implementar");
+        if (!nodes.containsKey(source)) {
+            nodes.put(source, new ArrayList<>());
+        }
+        if (!nodes.containsKey(target)) {
+            nodes.put(target, new ArrayList<>());
+        }
+
+        Edge<E, W> edgeSourceToTarget = new Edge<>(target, weight);
+        Edge<E, W> edgeTargetToSource = new Edge<>(source, weight);
+
+        List<Edge<E, W>> sourceEdges = nodes.get(source);
+        List<Edge<E, W>> targetEdges = nodes.get(target);
+
+        if (sourceEdges.contains(edgeSourceToTarget)) {
+            return false;
+        }
+
+        sourceEdges.add(edgeSourceToTarget);
+
+        if (!isdirected && !source.equals(target)) {
+            targetEdges.add(edgeTargetToSource);
+        }
+
+        return true;
     }
 
     @Override
     public W getEdgeWeight(E source, E target) {
-        // TODO EJERCICIO 2
-        throw new UnsupportedOperationException("Ejercicio 2 (getEdgeWeight) sin implementar");
+        if (source == null || target == null || !nodes.containsKey(source) || !nodes.containsKey(target)) {
+            return null;
+        }
+
+        for (Edge<E, W> edge : nodes.get(source)) {
+            if (edge.getTarget().equals(target)) {
+                return edge.getWeight();
+            }
+        }
+
+        return null;
     }
 
     @Override
